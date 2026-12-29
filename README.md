@@ -18,6 +18,10 @@ O sistema inclui funcionalidades para gerenciar pacientes, médicos, consultas, 
 
 ![Diagrama de Caso de Uso UML](Vem%20pra%20Moc.drawio%20(1).png)
 
+## DOCUMENTAÇÃO DOS CASOS DE USO
+
+A documentação completa dos casos de uso do sistema está disponível no arquivo **Vem pra MocCasosdeUso.docx.pdf**, que contém a descrição de todos os casos de uso identificados para o sistema Consultório Vem pra Moc.
+
 ESTRUTURA DO DIRETÓRIO
 
 ----------------------
@@ -50,15 +54,15 @@ Se você não tem o [Composer](https://getcomposer.org/), você pode instalá-lo
 
 Você pode então instalar este template de projeto usando o seguinte comando:
 
-~~~
+```
 composer create-project --prefer-dist yiisoft/yii2-app-basic basic
-~~~
+```
 
 Agora você deve ser capaz de acessar a aplicação através da seguinte URL, assumindo que `basic` é o diretório diretamente sob a raiz Web.
 
-~~~
+```
 http://localhost/basic/web/
-~~~
+```
 
 ### Instalar a partir de um Arquivo de Arquivo
 
@@ -75,32 +79,40 @@ Defina a chave de validação de cookie no arquivo `config/web.php` para uma str
 
 Você pode então acessar a aplicação através da seguinte URL:
 
-~~~
+```
 http://localhost/basic/web/
-~~~
+```
 
 ### Instalar com Docker
 
-Atualize seus pacotes de vendor
+Atualize seus pacotes de vendor:
 
-    docker-compose run --rm php composer update --prefer-dist
+```
+docker-compose run --rm php composer update --prefer-dist
+```
 
-Execute os gatilhos de instalação (criando o código de validação de cookies)
+Execute os gatilhos de instalação (criando o código de validação de cookies):
 
-    docker-compose run --rm php composer install
+```
+docker-compose run --rm php composer install
+```
 
-Inicie o container
+Inicie o container:
 
-    docker-compose up -d
+```
+docker-compose up -d
+```
 
 Você pode então acessar a aplicação através da seguinte URL:
 
+```
 http://127.0.0.1:8000
+```
 
 **NOTAS:**
 
-- Versão mínima do Docker engine `17.04` para desenvolvimento (veja [Performance tuning for volume mounts](https://docs.docker.com/docker-for-mac/osxfs-caching/))
-- A configuração padrão usa um host-volume no seu diretório home `.docker-composer` para caches do composer
+- Versão mínima do Docker engine `17.04` para desenvolvimento (veja [Performance tuning for volume mounts](https://docs.docker.com/docker-for-mac/osxfs-caching/)).
+- A configuração padrão usa um host-volume no seu diretório home `.docker-composer` para caches do Composer.
 
 CONFIGURAÇÃO
 
@@ -138,7 +150,7 @@ Por padrão, existem 3 suítes de teste:
 - `functional`
 - `acceptance`
 
-Os testes podem ser executados executando
+Os testes podem ser executados executando:
 
 ```bash
 vendor/bin/codecept run
@@ -156,57 +168,58 @@ Para executar testes de aceitação, faça o seguinte:
 
 3. Atualize as dependências com o Composer.
 
-    ```
-    composer update
-    ```
+   ```
+   composer update
+   ```
 
 4. Baixe o [Selenium Server](https://www.seleniumhq.org/download/) e inicie-o:
 
-    ```
-    java -jar ~/selenium-server-standalone-x.xx.x.jar
-    ```
+   ```
+   java -jar ~/selenium-server-standalone-x.xx.x.jar
+   ```
 
-    No caso de usar o Selenium Server 3.0 com o navegador Firefox desde a versão 48 ou Google Chrome desde a versão 53, você deve baixar o [GeckoDriver](https://github.com/mozilla/geckodriver/releases) ou o [ChromeDriver](https://sites.google.com/a/chromium.org/chromedriver/downloads) e iniciar o Selenium com ele:
+   No caso de usar o Selenium Server 3.0 com o navegador Firefox desde a versão 48 ou Google Chrome desde a versão 53, você deve baixar o [GeckoDriver](https://github.com/mozilla/geckodriver/releases) ou o [ChromeDriver](https://sites.google.com/a/chromium.org/chromedriver/downloads) e iniciar o Selenium com ele:
 
-    ```
-    # para Firefox
-    java -jar -Dwebdriver.gecko.driver=~/geckodriver ~/selenium-server-standalone-3.xx.x.jar
-    # para Google Chrome
-    java -jar -Dwebdriver.chrome.driver=~/chromedriver ~/selenium-server-standalone-3.xx.x.jar
-    ```
+   ```
+   # para Firefox
+   java -jar -Dwebdriver.gecko.driver=~/geckodriver ~/selenium-server-standalone-3.xx.x.jar
 
-    Como alternativa, você pode usar um container Docker já configurado com versões mais antigas do Selenium e Firefox:
+   # para Google Chrome
+   java -jar -Dwebdriver.chrome.driver=~/chromedriver ~/selenium-server-standalone-3.xx.x.jar
+   ```
 
-    ```
-    docker run --net=host selenium/standalone-firefox:2.53.0
-    ```
+   Como alternativa, você pode usar um container Docker já configurado com versões mais antigas do Selenium e Firefox:
+
+   ```
+   docker run --net=host selenium/standalone-firefox:2.53.0
+   ```
 
 5. (Opcional) Crie o banco de dados `yii2basic_test` e atualize-o aplicando migrações, se houver.
 
-    ```
-    tests/bin/yii migrate
-    ```
+   ```
+   tests/bin/yii migrate
+   ```
 
-    A configuração do banco de dados pode ser encontrada em `config/test_db.php`.
+   A configuração do banco de dados pode ser encontrada em `config/test_db.php`.
 
 6. Inicie o servidor web:
 
-    ```
-    tests/bin/yii serve
-    ```
+   ```
+   tests/bin/yii serve
+   ```
 
 7. Agora você pode executar todos os testes disponíveis:
 
-    ```
-    # execute todos os testes disponíveis
-    vendor/bin/codecept run
+   ```
+   # execute todos os testes disponíveis
+   vendor/bin/codecept run
 
-    # execute testes de aceitação
-    vendor/bin/codecept run acceptance
+   # execute testes de aceitação
+   vendor/bin/codecept run acceptance
 
-    # execute apenas testes unitários e funcionais
-    vendor/bin/codecept run unit,functional
-    ```
+   # execute apenas testes unitários e funcionais
+   vendor/bin/codecept run unit,functional
+   ```
 
 ### Suporte a cobertura de código
 
