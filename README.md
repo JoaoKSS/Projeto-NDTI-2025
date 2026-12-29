@@ -10,31 +10,38 @@ Consultório Vem pra Moc é um sistema de gerenciamento para consultórios médi
 
 O sistema inclui funcionalidades para gerenciar pacientes, médicos, consultas, prontuários eletrônicos, especialidades médicas e usuários do sistema.
 
+## Diagrama de Caso de Uso UML
+
+![Diagrama de Caso de Uso UML](Vem%20pra%20Moc.drawio%20(1).png)
+
 [![Latest Stable Version](https://img.shields.io/packagist/v/yiisoft/yii2-app-basic.svg)](https://packagist.org/packages/yiisoft/yii2-app-basic)
 [![Total Downloads](https://img.shields.io/packagist/dt/yiisoft/yii2-app-basic.svg)](https://packagist.org/packages/yiisoft/yii2-app-basic)
 [![build](https://github.com/yiisoft/yii2-app-basic/workflows/build/badge.svg)](https://github.com/yiisoft/yii2-app-basic/actions?query=workflow%3Abuild)
 
 ESTRUTURA DO DIRETÓRIO
+
 ----------------------
 
-      assets/             contém definições de assets
-      commands/           contém comandos de console (controllers)
-      config/             contém configurações da aplicação
-      controllers/        contém classes de controllers Web
-      mail/               contém arquivos de visualização para e-mails
-      models/             contém classes de modelos
-      runtime/            contém arquivos gerados durante a execução
-      tests/              contém vários testes para a aplicação básica
-      vendor/             contém pacotes de terceiros dependentes
-      views/              contém arquivos de visualização para a aplicação Web
-      web/                contém o script de entrada e recursos Web
+    assets/             contém definições de assets
+    commands/           contém comandos de console (controllers)
+    config/             contém configurações da aplicação
+    controllers/        contém classes de controllers Web
+    mail/               contém arquivos de visualização para e-mails
+    models/             contém classes de modelos
+    runtime/            contém arquivos gerados durante a execução
+    tests/              contém vários testes para a aplicação básica
+    vendor/             contém pacotes de terceiros dependentes
+    views/              contém arquivos de visualização para a aplicação Web
+    web/                contém o script de entrada e recursos Web
 
 REQUISITOS
+
 ----------
 
 O requisito mínimo para este projeto é que seu servidor Web suporte PHP 7.4.
 
 INSTALAÇÃO
+
 ----------
 
 ### Instalar via Composer
@@ -77,24 +84,26 @@ http://localhost/basic/web/
 Atualize seus pacotes de vendor
 
     docker-compose run --rm php composer update --prefer-dist
-    
+
 Execute os gatilhos de instalação (criando o código de validação de cookies)
 
-    docker-compose run --rm php composer install    
-    
+    docker-compose run --rm php composer install
+
 Inicie o container
 
     docker-compose up -d
-    
+
 Você pode então acessar a aplicação através da seguinte URL:
 
-    http://127.0.0.1:8000
+http://127.0.0.1:8000
 
-**NOTAS:** 
+**NOTAS:**
+
 - Versão mínima do Docker engine `17.04` para desenvolvimento (veja [Performance tuning for volume mounts](https://docs.docker.com/docker-for-mac/osxfs-caching/))
 - A configuração padrão usa um host-volume no seu diretório home `.docker-composer` para caches do composer
 
 CONFIGURAÇÃO
+
 -------------
 
 ### Banco de Dados
@@ -112,14 +121,17 @@ return [
 ```
 
 **NOTAS:**
+
 - O Yii não criará o banco de dados para você, isso deve ser feito manualmente antes que você possa acessá-lo.
 - Verifique e edite os outros arquivos no diretório `config/` para personalizar sua aplicação conforme necessário.
 - Consulte o README no diretório `tests` para obter informações específicas sobre os testes da aplicação básica.
 
 TESTES
+
 ------
 
 Os testes estão localizados no diretório `tests`. Eles são desenvolvidos com o [Codeception PHP Testing Framework](https://codeception.com/).
+
 Por padrão, existem 3 suítes de teste:
 
 - `unit`
@@ -128,7 +140,7 @@ Por padrão, existem 3 suítes de teste:
 
 Os testes podem ser executados executando
 
-```
+```bash
 vendor/bin/codecept run
 ```
 
@@ -136,16 +148,16 @@ O comando acima executará testes unitários e funcionais. Os testes unitários 
 
 ### Executando testes de aceitação
 
-Para executar testes de aceitação, faça o seguinte:  
+Para executar testes de aceitação, faça o seguinte:
 
-1. Renomeie `tests/acceptance.suite.yml.example` para `tests/acceptance.suite.yml` para habilitar a configuração da suíte
+1. Renomeie `tests/acceptance.suite.yml.example` para `tests/acceptance.suite.yml` para habilitar a configuração da suíte.
 
-2. Substitua o pacote `codeception/base` em `composer.json` por `codeception/codeception` para instalar a versão completa do Codeception
+2. Substitua o pacote `codeception/base` em `composer.json` por `codeception/codeception` para instalar a versão completa do Codeception.
 
-3. Atualize as dependências com o Composer 
+3. Atualize as dependências com o Composer.
 
     ```
-    composer update  
+    composer update
     ```
 
 4. Baixe o [Selenium Server](https://www.seleniumhq.org/download/) e inicie-o:
@@ -159,24 +171,23 @@ Para executar testes de aceitação, faça o seguinte:
     ```
     # para Firefox
     java -jar -Dwebdriver.gecko.driver=~/geckodriver ~/selenium-server-standalone-3.xx.x.jar
-    
     # para Google Chrome
     java -jar -Dwebdriver.chrome.driver=~/chromedriver ~/selenium-server-standalone-3.xx.x.jar
-    ``` 
-    
+    ```
+
     Como alternativa, você pode usar um container Docker já configurado com versões mais antigas do Selenium e Firefox:
-    
+
     ```
     docker run --net=host selenium/standalone-firefox:2.53.0
     ```
 
 5. (Opcional) Crie o banco de dados `yii2basic_test` e atualize-o aplicando migrações, se houver.
 
-   ```
-   tests/bin/yii migrate
-   ```
+    ```
+    tests/bin/yii migrate
+    ```
 
-   A configuração do banco de dados pode ser encontrada em `config/test_db.php`.
+    A configuração do banco de dados pode ser encontrada em `config/test_db.php`.
 
 6. Inicie o servidor web:
 
@@ -184,18 +195,18 @@ Para executar testes de aceitação, faça o seguinte:
     tests/bin/yii serve
     ```
 
-7. Agora você pode executar todos os testes disponíveis
+7. Agora você pode executar todos os testes disponíveis:
 
-   ```
-   # execute todos os testes disponíveis
-   vendor/bin/codecept run
+    ```
+    # execute todos os testes disponíveis
+    vendor/bin/codecept run
 
-   # execute testes de aceitação
-   vendor/bin/codecept run acceptance
+    # execute testes de aceitação
+    vendor/bin/codecept run acceptance
 
-   # execute apenas testes unitários e funcionais
-   vendor/bin/codecept run unit,functional
-   ```
+    # execute apenas testes unitários e funcionais
+    vendor/bin/codecept run unit,functional
+    ```
 
 ### Suporte a cobertura de código
 
